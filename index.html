@@ -489,6 +489,39 @@ function lintOpinion(data){
   return w;
 }
 
+// ── תיקון מגדר-דמות (בן/בת) — דטרמיניסטי, מעוגן במקור. ──
+// המנוע ממיר פנייה למין-התלמיד, ולעיתים גורר לזה גם "בן/בת" של דמות/גיל בטקסט
+// ("בן כמה היה יוסף"→"בת" עבור תלמידה). הפסוק/המקור הוא האמת: אם השאלה סותרת את
+// המילה שבמקור המעוגן — מתקנים לפי המקור ומסמנים. רץ אחרי injectCanon (המקור קנוני).
+const _NK = '[\\u0591-\\u05C7]';                     // סימני-ניקוד/טעמים
+const _BL = '(^|[\\s\\u05be])';                       // גבול-מילה משמאל (רווח/מקף מקראי/תחילה)
+const _BR = '(?=[\\s\\u05be.,?!:;)"\'\\u05f4\\u05f3]|$)'; // גבול-מילה מימין
+const _BEN = new RegExp(_BL + '(\\u05d1' + _NK + '*\\u05df)' + _BR);            // בן (בֶּן/בַּן…)
+const _BAT = new RegExp(_BL + '(\\u05d1' + _NK + '*\\u05ea' + _NK + '*)' + _BR); // בת (בַּת…)
+function fixCharGender(data){
+  const notes = [];
+  const src = {};
+  (data.text_layer || []).forEach(tl => { if (tl && tl.anchor != null) src[String(tl.anchor)] = String(tl.source_text || ""); });
+  (data.questions || []).forEach((q, i) => {
+    const srcText = asArr(q.anchor).map(a => src[String(a)] || "").join(" ");
+    if (!srcText) return;
+    const sBen = _BEN.test(srcText), sBat = _BAT.test(srcText);
+    if (sBen === sBat) return;                         // המקור לא חד-משמעי (שניהם/אף אחד) → לא נוגעים
+    const good = sBen ? (srcText.match(_BEN) || [])[2] : (srcText.match(_BAT) || [])[2];
+    const wrong = new RegExp((sBen ? _BAT : _BEN).source, 'g'); // מקור "בן" → טעות אפשרית "בת", ולהפך
+    ['stem', 'claim'].forEach(f => {
+      if (!q[f]) return;
+      const before = String(q[f]);
+      const after = before.replace(wrong, (m, pre) => pre + good);
+      if (after !== before){
+        q[f] = after;
+        notes.push(`✎ שאלה ${i + 1}: תוקן מגדר-דמות → "${good.replace(/[֑-ׇ]/g, '')}" לפי המקור`);
+      }
+    });
+  });
+  return notes;
+}
+
 // ── ניקוד לפי פרופיל: "מלא" (Dicta, טקסט כללי) · "בלי" (מקור כמו-שהוא). ──
 // טקסט מקראי (canon_ref) — תמיד מלא מהקנון, הבורר נעול. הכלי לא מנקד טקסט שכבר מנוקד.
 let NIKUD_MODE = null;          // "מלא" | "בלי" | null=ברירת-מחדל מהפרופיל
@@ -594,7 +627,7 @@ function render(){
   try { data = JSON.parse(repaired); err.textContent = ""; }
   catch(e){ err.textContent = "⚠ JSON לא תקין: " + e.message; return; }
 
-  const warns = injectCanon(data).concat(lintAids(data)).concat(lintTime(data)).concat(lintOpinion(data));
+  const warns = injectCanon(data).concat(fixCharGender(data)).concat(lintAids(data)).concat(lintTime(data)).concat(lintOpinion(data));
   if (warns.length) err.textContent = warns.join("  |  ");
 
   // מצב-ניקוד: ברירת-מחדל מהפרופיל (מקרא→"מלא", כללי→"בלי"), ניתן לעקיפה בבורר בשני המצבים.
