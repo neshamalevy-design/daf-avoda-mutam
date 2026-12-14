@@ -617,16 +617,46 @@ function updateNikCtrl(){
   setNikStatus(_nikStatus);
 }
 
+// הקשחה: המנוע כותב לפעמים מרכאה רגילה (") בתוך מחרוזת — גרשיים (תנ"ך) או ציטוט (ל"הרבה", כדי "שלא יחסר").
+// היא שוברת JSON. רץ רק כשהפרסור הרגיל נכשל: עובר על הטקסט, ובתוך מחרוזת מחליט אם " סוגרת אותה —
+// סוגרת רק אם אחריה (אחרי רווחים) בא , } ] : או סוף-טקסט, ואחרי פסיק — התחלה של ערך/מפתח JSON.
+// כל " אחרת בתוך מחרוזת היא חלק מהטקסט ← גרשיים עברי (״).
+function repairHebrewQuotes(s){
+  const ws = c => c === " " || c === "\n" || c === "\r" || c === "\t";
+  const closes = i => {
+    let j = i + 1; while (j < s.length && ws(s[j])) j++;
+    if (j >= s.length) return true;
+    const c = s[j];
+    if (c === "}" || c === "]" || c === ":") return true;
+    if (c !== ",") return false;
+    let k = j + 1; while (k < s.length && ws(s[k])) k++;
+    return k < s.length && /["{\[\-0-9tfn]/.test(s[k]);
+  };
+  let out = "", inStr = false;
+  for (let i = 0; i < s.length; i++){
+    const c = s[i];
+    if (inStr && c === "\\"){ out += c + (s[i+1] || ""); i++; continue; }
+    if (c === '"'){
+      if (!inStr){ inStr = true; out += c; }
+      else if (closes(i)){ inStr = false; out += c; }
+      else out += "״";
+      continue;
+    }
+    out += c;
+  }
+  return out;
+}
+
 function render(){
   const err = document.getElementById("err");
   const raw = document.getElementById("json").value.trim();
   if (!raw){ showEmptyState(); return; }   // תיבה ריקה → מצב-פתיחה, לא שגיאת-JSON
   let data;
-  // הקשחה: גרשיים עברי שנכתב כ-" רגיל בין שתי אותיות עבריות (סמנכ"ל, ר"ת, תנ"ך) שובר JSON.
-  // מרכאה כזו לעולם אינה תוחם-JSON תקין — ממירים אותה לגרשיים עברי (״) לפני הפרסור.
-  const repaired = raw.replace(/([֐-׿])"([֐-׿])/g, "$1״$2");
-  try { data = JSON.parse(repaired); err.textContent = ""; }
-  catch(e){ err.textContent = "⚠ JSON לא תקין: " + e.message; _lastData = null; return; }
+  try { data = JSON.parse(raw); err.textContent = ""; }
+  catch(e0){
+    try { data = JSON.parse(repairHebrewQuotes(raw)); err.textContent = ""; }
+    catch(e){ err.textContent = "⚠ JSON לא תקין: " + e.message; _lastData = null; return; }
+  }
 
   const warns = injectCanon(data).concat(fixCharGender(data)).concat(lintAids(data)).concat(lintTime(data)).concat(lintOpinion(data));
   if (warns.length) err.textContent = warns.join("  |  ");
