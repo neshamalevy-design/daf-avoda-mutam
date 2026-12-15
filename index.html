@@ -63,18 +63,20 @@
   .name-box .lbl { font-size: 12px; font-weight: 700; color: #a3a3a3; display: block; margin-bottom: 2px; }
   .name-box .val { font-size: 22px; font-weight: 800; }
   .name-box .meta { font-size: 12px; color: #737373; margin-top: 4px; }
-  .intro { background: #f5f5f5; border: 2px solid #e5e5e5; border-radius: 16px; padding: 11px 16px; font-size: 15.5px; font-weight: 600; margin-bottom: 20px; }
-  h2.part { font-size: 21px; font-weight: 800; border-bottom: 3px solid #171717; padding-bottom: 6px; margin: 24px 0 13px; }
+  /* ── גודל-כתב מהפרופיל (design.font_pt): כל מה שמתחת לראש-הדף גדל ביחס font_pt/14 (14 = המראה המקורי).
+     ראש-הדף (כותרת, תגית-מקור, תיבת-שם) נשאר קבוע — הכרעת נחמה 2026-12-15. ── */
+  .intro { background: #f5f5f5; border: 2px solid #e5e5e5; border-radius: 16px; padding: 11px 16px; font-size: calc(15.5px * var(--fs, 1)); font-weight: 600; margin-bottom: 20px; }
+  h2.part { font-size: calc(21px * var(--fs, 1)); font-weight: 800; border-bottom: 3px solid #171717; padding-bottom: 6px; margin: 24px 0 13px; }
   /* verse cards */
   .verse { border: 2px solid #d4d4d4; border-radius: 14px; padding: 13px 18px; margin-bottom: 11px; }
-  .verse .txt { font-size: 20px; font-weight: 500; line-height: 1.55; letter-spacing: .3px; }
+  .verse .txt { font-size: calc(20px * var(--fs, 1)); font-weight: 500; line-height: 1.55; letter-spacing: .3px; }
   /* ── מספר-פסקה (טקסט כללי): קטן ודהוי, בשוליים *מחוץ* למלבן, מיושר לשורה הראשונה ── */
   .tl-row { display: flex; align-items: stretch; gap: 10px; margin-bottom: 11px; }
   /* המרווח עובר מהתיבה אל השורה — אחרת הוא נספר בגובה-השורה ומותח את ריבוע-הסיכום מתחתיה */
   .tl-row > .verse { flex: 1 1 auto; min-width: 0; margin-bottom: 0; }
   .pnum {
     flex: 0 0 auto; min-width: 52px; text-align: left; white-space: nowrap;
-    font-size: 13px; font-weight: 800; color: #737373; padding-top: 15px;
+    font-size: calc(13px * var(--fs, 1)); font-weight: 800; color: #737373; padding-top: 15px;
   }
   /* ── סיכום-פסקה (אטום #6/#5 — ה2): ריבוע לצד הפסקה, משמאלה ב-RTL. ──
      לא מחליף את הטקסט — התלמיד קורא את הפסקה המלאה ורואה לידה על מה היא. */
@@ -82,15 +84,15 @@
     flex: 0 0 30%; box-sizing: border-box;
     display: flex; flex-direction: column; justify-content: center;   /* הטקסט במרכז-הגובה */
     background: #fafafa; border: 1px solid #e5e5e5; border-radius: 12px;
-    padding: 10px 13px; font-size: 14px; line-height: 1.5; color: #404040;
+    padding: 10px 13px; font-size: calc(14px * var(--fs, 1)); line-height: 1.5; color: #404040;
   }
-  .airy .psum { font-size: 15px; line-height: 1.65; }
+  .airy .psum { font-size: calc(15px * var(--fs, 1)); line-height: 1.65; }
   .psum .st {
     display: flex; align-items: center; gap: 5px;
-    font-size: 11px; font-weight: 800; letter-spacing: .4px;
+    font-size: calc(11px * var(--fs, 1)); font-weight: 800; letter-spacing: .4px;
     color: #737373; margin-bottom: 6px;
   }
-  .psum .st .ic { font-size: 14px; font-weight: 400; letter-spacing: 0; }
+  .psum .st .ic { font-size: calc(14px * var(--fs, 1)); font-weight: 400; letter-spacing: 0; }
   /* ה2 מקבל שני פיגומים — **שתי תיבות נפרדות**, לא אחת עם קו מפריד (נחמה, 22.7,
      אחרי שראתה דף חי: תיבה אחת נקראה עמוסה, ולא היה ברור שאלה שני אלמנטים). */
   .stack { flex: 0 0 30%; display: flex; flex-direction: column; gap: 8px; justify-content: center; }
@@ -106,47 +108,55 @@
   .qref {
     display: inline-block; margin-bottom: 5px; padding: 1px 9px; border-radius: 999px;
     background: #f5f5f5; border: 1px solid #e5e5e5;
-    font-size: 12px; font-weight: 700; color: #737373;
+    font-size: calc(12px * var(--fs, 1)); font-weight: 700; color: #737373;
   }
   .airy .tl-row > .pnum { padding-top: 18px; }
   /* אין מקום לגוטר רחב (מסך צר) → נושרת המילה "פסקה", נשארת רק הספרה */
   @media (max-width: 700px) {
     .pnum .pw { display: none; }
-    .pnum { min-width: 18px; font-size: 11px; }
+    .pnum { min-width: 18px; font-size: calc(11px * var(--fs, 1)); }
     .tl-row { gap: 6px; }
   }
-  .gloss { border-top: 1px dashed #d4d4d4; margin-top: 11px; padding-top: 9px; display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: #525252; font-style: italic; }
-  .gloss .em { font-size: 22px; font-style: normal; }
+  .gloss { border-top: 1px dashed #d4d4d4; margin-top: 11px; padding-top: 9px; display: flex; gap: 10px; align-items: flex-start; font-size: calc(15px * var(--fs, 1)); color: #525252; font-style: italic; }
+  .gloss .em { font-size: calc(22px * var(--fs, 1)); font-style: normal; }
   .gloss b { color: #404040; }
   /* questions */
   .qhead { display: flex; justify-content: space-between; align-items: center; margin: 26px 0 16px; }
-  .qhead h2 { background: #171717; color: #fff; font-size: 21px; font-weight: 800; padding: 7px 20px; border-radius: 12px; margin: 0; }
-  .start { border: 2px solid #171717; border-radius: 12px; padding: 7px 15px; font-weight: 800; font-size: 15.5px; }
+  .qhead h2 { background: #171717; color: #fff; font-size: calc(21px * var(--fs, 1)); font-weight: 800; padding: 7px 20px; border-radius: 12px; margin: 0; }
+  .start { border: 2px solid #171717; border-radius: 12px; padding: 7px 15px; font-weight: 800; font-size: calc(15.5px * var(--fs, 1)); }
   .q { margin-bottom: 20px; }
-  .q .qt { font-size: 18px; font-weight: 700; margin-bottom: 9px; }
-  .helper { display: inline-block; background: #fafafa; border: 1px solid #d4d4d4; border-radius: 12px; padding: 8px 14px; font-size: 15px; color: #525252; margin-bottom: 12px; }
-  .helper .tag { background: #e5e5e5; color: #171717; font-weight: 700; padding: 1px 8px; border-radius: 6px; font-size: 13px; margin-left: 4px; }
+  .q .qt { font-size: calc(18px * var(--fs, 1)); font-weight: 700; margin-bottom: 9px; }
+  .helper { display: inline-block; background: #fafafa; border: 1px solid #d4d4d4; border-radius: 12px; padding: 8px 14px; font-size: calc(15px * var(--fs, 1)); color: #525252; margin-bottom: 12px; }
+  .helper .tag { background: #e5e5e5; color: #171717; font-weight: 700; padding: 1px 8px; border-radius: 6px; font-size: calc(13px * var(--fs, 1)); margin-left: 4px; }
   .lines .ln { border-bottom: 2px solid #cbcbcb; height: 30px; }
-  .answer-inline { font-size: 18px; }
+  .answer-inline { font-size: calc(18px * var(--fs, 1)); }
   .fill { display: inline-block; min-width: 120px; border-bottom: 2px solid #a3a3a3; }
   .opts { display: grid; gap: 10px; max-width: 560px; }
-  .opt { display: flex; align-items: center; gap: 12px; border: 2px solid #d4d4d4; border-radius: 12px; padding: 9px 14px; font-size: 17px; font-weight: 700; }
+  .opt { display: flex; align-items: center; gap: 12px; border: 2px solid #d4d4d4; border-radius: 12px; padding: 9px 14px; font-size: calc(17px * var(--fs, 1)); font-weight: 700; }
   .box { width: 18px; height: 18px; border: 2px solid #737373; border-radius: 4px; flex-shrink: 0; }
-  .tf { display: flex; gap: 28px; font-size: 18px; font-weight: 600; }
+  .tf { display: flex; gap: 28px; font-size: calc(18px * var(--fs, 1)); font-weight: 600; }
   .tf span { display: flex; align-items: center; gap: 8px; }
+  .stance { flex-wrap: wrap; align-items: center; }
+  .stance .claim { font-weight: 400; }
+  .because { font-size: calc(18px * var(--fs, 1)); font-weight: 600; margin-top: 10px; }
   .bank { background: #f5f5f5; border: 2px solid #d4d4d4; border-radius: 16px; padding: 16px; max-width: 560px; margin: 6px 0 14px; }
-  .bank .bt { font-size: 12px; font-weight: 800; color: #737373; letter-spacing: .5px; margin-bottom: 10px; }
+  .bank .bt { font-size: calc(12px * var(--fs, 1)); font-weight: 800; color: #737373; letter-spacing: .5px; margin-bottom: 10px; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip { background: #fff; border: 2px solid #d4d4d4; border-radius: 8px; padding: 4px 14px; font-size: 16px; font-weight: 800; }
-  .stem { font-size: 17px; margin: 6px 0; }
-  .cloze { font-size: 17px; margin: 8px 0 4px; line-height: 2.6; }
+  .chip { background: #fff; border: 2px solid #d4d4d4; border-radius: 8px; padding: 4px 14px; font-size: calc(16px * var(--fs, 1)); font-weight: 800; }
+  .stem { font-size: calc(17px * var(--fs, 1)); margin: 6px 0; }
+  .cloze { font-size: calc(17px * var(--fs, 1)); margin: 8px 0 4px; line-height: 2.6; }
   .wblank { display: inline-block; min-width: 130px; border-bottom: 2px solid #555; margin: 0 6px; vertical-align: baseline; }
   .airy .cloze { line-height: 3; }
-  .stillhard { background: #fafafa; border: 2px solid #e5e5e5; border-radius: 16px; padding: 16px 18px; margin-top: 16px; font-size: 16px; }
+  .stillhard { background: #fafafa; border: 2px solid #e5e5e5; border-radius: 16px; padding: 16px 18px; margin-top: 16px; font-size: calc(16px * var(--fs, 1)); }
   .stillhard .sh-title { font-weight: 800; margin-bottom: 6px; }
   /* teacher answer key (hidden by default) */
-  .ans { display: none; background: #fff7ed; border: 2px dashed #f59e0b; border-radius: 10px; padding: 8px 12px; margin-top: 10px; font-size: 15px; color: #92400e; font-weight: 700; }
+  .ans { display: none; background: #fff7ed; border: 2px dashed #f59e0b; border-radius: 10px; padding: 8px 12px; margin-top: 10px; font-size: calc(15px * var(--fs, 1)); color: #92400e; font-weight: 700; }
   body.teacher .ans { display: block; }
+  /* הערה למורה (meta.teacher_note) — רק במצב-מורה, בראש הדף מתחת לכותרת. לא חלק מהדף לתלמיד,
+     ולכן בגודל קבוע (לא גדל עם font_pt). */
+  .tnote { display: none; background: #fff7ed; border: 2px dashed #f59e0b; border-radius: 12px; padding: 10px 14px; margin-bottom: 20px; font-size: 15px; color: #92400e; font-weight: 600; line-height: 1.6; }
+  .tnote b { font-weight: 800; }
+  body.teacher .tnote { display: block; }
 
   /* ── בורר-ניקוד בלוח-הבקרה (לא מודפס) ── */
   .nikctl { display: flex; align-items: center; gap: 8px; font-size: 14px; }
@@ -282,6 +292,10 @@ function glossList(g){
   }).filter(x => x.t && x.d);
 }
 
+// "הידעת?" (did_you_know, ה4) — ידע-עולם קצר. תמיד בעמודת-הצד, אחרון בה; לעולם לא בתוך הטקסט.
+// המחברת פותחת לרוב ב"הידעת?" (כך בדוגמאות שבחוזה) — כותרת-התיבה כבר אומרת את זה, לכן מסירים כדי שלא יופיע פעמיים.
+const dykOf = tl => String(tl.did_you_know || "").trim().replace(/^הידעת\s*[?？:]?\s*[-–—:]?\s*/, "").trim();
+
 function renderVerse(tl, idx){
   const txt = `${anchorTag(tl.anchor)}${esc(verseDisplay(readText(tl)))}`;
   const mkBox = (ic, title, body) =>
@@ -299,7 +313,11 @@ function renderVerse(tl, idx){
       ? `<div class="gloss"><span class="em">💬</span><div><b>בלשון שלנו:</b> ${esc(dsp(tl.ours))}</div></div>` : "";
     const sbox = `<div class="verse"><div class="txt">${txt}</div>${gloss}</div>`;
     const gl = glossList(tl.glossary);
-    const col = gl.length ? mkBox("📖", "מילון", dlOf(gl, true))
+    const sb = [];
+    if (gl.length) sb.push(mkBox("📖", "מילון", dlOf(gl, true)));
+    if (dykOf(tl)) sb.push(mkBox("💡", "הידעת?", `<span>${esc(dsp(dykOf(tl)))}</span>`));
+    const col = sb.length > 1 ? `<div class="stack">${sb.join("")}</div>`
+              : sb.length === 1 ? sb[0]
               : (_hasScaffold ? `<aside class="psum quiet"></aside>` : "");
     return `<div class="tl-row">${sbox}${col}</div>`;
   }
@@ -313,6 +331,7 @@ function renderVerse(tl, idx){
   const boxes = [];
   if (sm) boxes.push(mkBox("📝", "בְּקִצּוּר", `<span>${esc(dsp(sm))}</span>`));
   if (gl.length) boxes.push(mkBox("📖", "מילון מושגים", dlOf(gl, true)));
+  if (dykOf(tl)) boxes.push(mkBox("💡", "הידעת?", `<span>${esc(dsp(dykOf(tl)))}</span>`));
   // שני פיגומים → שתי תיבות. אחד → תיבה בודדת. אפס בדף-עם-פיגומים → גוטר שקט. אפס בכל הדף (ה5) → אין עמודה.
   const col = boxes.length > 1 ? `<div class="stack">${boxes.join("")}</div>`
             : boxes.length === 1 ? boxes[0]
@@ -350,6 +369,8 @@ function stillHard(aids, n){
   return `<div class="stillhard"><div class="sh-title">אם עדיין קשה בשאלה ${n} — עזרה נוספת</div>${esc(dsp(aids.still_hard))}</div>`;
 }
 function answerKey(q){
+  if (q.atom === 13) return q.expected_answer
+    ? `<div class="ans">✔ תשובה (למורה): כל עמדה מתקבלת, אם הנימוק נשען על הטקסט. למשל: ${esc(q.expected_answer)}</div>` : "";
   const a = (q.atom===9) ? (q.correct===true?"נכון":q.correct===false?"לא נכון":esc(q.correct))
           : (q.correct!=null && q.correct!=="") ? esc(q.correct)
           : (q.expected_answer!=null) ? esc(q.expected_answer) : "";
@@ -382,6 +403,18 @@ function renderQuestion(q, idx){
         wordBank.map(w=>`<span class="chip">${esc(dsp(w))}</span>`).join("") + `</div></div>`;
     }
     body += renderAids(a);
+  }
+  else if (q.atom === 13){ // דעה מובנית — העמדה בסימון, הנימוק בכתיבה, בנק מילים אחד
+    body += `<div class="qt">${n}. ${esc(dsp(q.stem) || gw("מה דעתך? סמן, והשלם את הסיבה.","מה דעתך? סמני, והשלימי את הסיבה."))}</div>`;
+    body += `<div class="tf stance">` + asArr(q.options).map(o=>
+      `<span><span class="box"></span> ${esc(dsp(o))}</span>`).join("") +
+      (q.claim ? `<span class="claim">— ${esc(dsp(q.claim))},</span>` : "") + `</div>`;
+    body += `<div class="because">כי</div><div class="lines">` + Array(2).fill(`<div class="ln"></div>`).join("") + `</div>`;
+    const ib = asArr(a.idea_bank);
+    if (ib.length) body += `<div class="bank"><div class="bt">מילים שיעזרו לך:</div><div class="chips">` +
+      ib.map(c=>`<span class="chip">${esc(dsp(c))}</span>`).join("") + `</div></div>`;
+    body += renderAids(Object.assign({}, a, { idea_bank: [] }));
+    body += stillHard(a, n);
   }
   else { // 11 / 12 — פתוחות; התבנית מוסיפה שורות-כתיבה
     body += `<div class="qt">${n}. ${esc(dsp(q.stem))}</div>`;
@@ -458,7 +491,7 @@ function lintAids(data){
 // ── בקרת תקציב-זמן (מודל-הדקות §5) — דטרמיניסטית, כמו מספור-הפסקאות. ──
 // הזמן נקבע ע"י פורמט-האטום, לא ע"י דרגת-החשיבה: סגור (#8/#9/#10)=1 דק · פתוח-קצר (#11)=2 · פתוח-מנומק (#12)=4.5.
 // המנוע נוטה להפיק ~3 שאלות מנומקות בלי קשר למינון, והרגולטור שבהוראה (§5.5) לא נדלק — לכן נאכף כאן.
-const ATOM_MIN = { 8:1, 9:1, 10:1, 11:2, 12:4.5 };
+const ATOM_MIN = { 8:1, 9:1, 10:1, 11:2, 12:4.5, 13:2 };
 function lintTime(data){
   const qs = data.questions || [];
   if (!qs.length) return [];
@@ -672,6 +705,7 @@ function render(){
   // עיצוב מהפרופיל → CSS (עיצוב, לא תוכן). המחברת מעתיקה design מהרשימה כפי-שהוא.
   const sheet = document.getElementById("sheet");
   sheet.style.fontSize = design.font_pt ? design.font_pt + "pt" : "";
+  sheet.style.setProperty("--fs", fontScale(design));   // ראש-הדף קבוע, השאר גדל (ר' CSS)
   sheet.classList.toggle("airy", design.spacing === "אוורירי");
   _fem = (m.gender === "נקבה");  // פנייה מגדרית למילים הקבועות
 
@@ -683,6 +717,7 @@ function render(){
     `<span class="val">${esc(m.student||"")}</span>` +
     `<div class="meta">${esc(m.grade?("כיתה "+m.grade):"")} · תאריך: ____________</div></div></div>`;
 
+  if (m.teacher_note) html += `<div class="tnote"><b>📝 הערה למורה:</b> ${esc(m.teacher_note)}</div>`;
   if (m.intro) html += `<div class="intro">${esc(m.intro)}</div>`;
 
   if ((data.text_layer||[]).length){
@@ -693,7 +728,7 @@ function render(){
     // עמודת-הצד נוצרת ע"י מילון (glossary, בשני המצבים) או תקציר (summary, כללי בלבד).
     // "בלשון שלנו" (ours) יושב מתחת לפסוק ולא בעמודה — לכן אינו נספר כאן.
     _hasScaffold = (data.text_layer||[]).some(tl =>
-      glossList(tl.glossary).length ||
+      glossList(tl.glossary).length || dykOf(tl) ||
       (!_sacred && tl.summary && String(tl.summary).trim()));
     html += (data.text_layer||[]).map(renderVerse).join("");
     if (_pnFallback) err.textContent = (err.textContent ? err.textContent + "  |  " : "") +
@@ -763,6 +798,20 @@ const W_CSS = `
   .stillhard td { border: 1pt solid #e5e5e5; background: #fafafa; padding: 9pt 12pt; font-size: 12pt; }
   .ans td { border: 1.5pt dashed #f59e0b; background: #fff7ed; padding: 5pt 10pt; font-size: 11pt; font-weight: bold; color: #92400e; }
 `;
+// גודל-כתב מהפרופיל → יחס מול 14 (המראה המקורי). בלי font_pt / ערך לא סביר → 1 (בלי שינוי).
+function fontScale(design){
+  const pt = Number((design || {}).font_pt);
+  return (pt >= 10 && pt <= 30) ? pt / 14 : 1;
+}
+// אותו יחס ב-Word: כל גודל ב-W_CSS מוכפל, חוץ מראש-הדף (כותרת, מקור, תיבת-שם) ומשורות-הריווח.
+// מעוגל לחצי נקודה — Word עובד בחצאי נקודות.
+function wCss(f){
+  if (f === 1) return W_CSS;
+  return W_CSS.split("\n").map(line =>
+    /^\s*\.(title|src|lbl|name|sp) /.test(line) ? line :
+    line.replace(/font-size: ([\d.]+)pt/, (_, n) => `font-size: ${Math.round(n * f * 2) / 2}pt`)
+  ).join("\n");
+}
 let _wAiry = false;
 const wSp = n => Array(n * (_wAiry ? 2 : 1)).fill(`<p class="sp">&nbsp;</p>`).join("");
 const wBox = (cls, inner, width) =>
@@ -790,6 +839,7 @@ function wVerse(tl, idx){
       ? `<p class="gloss">💬 <b>בלשון שלנו:</b> ${esc(dsp(tl.ours))}</p>` : "");
     const gl = glossList(tl.glossary);
     if (gl.length) boxes.push(side("📖", "מילון", dl(gl)));
+    if (dykOf(tl)) boxes.push(side("💡", "הידעת?", `<p>${esc(dsp(dykOf(tl)))}</p>`));
   } else {
     pn = paraNum(tl.anchor) || String((idx || 0) + 1);
     main = `<p class="vtxt">${txt}</p>`;
@@ -797,6 +847,7 @@ function wVerse(tl, idx){
     if (sm) boxes.push(side("📝", "בְּקִצּוּר", `<p>${esc(dsp(sm))}</p>`));
     const gl = glossList(tl.glossary);
     if (gl.length) boxes.push(side("📖", "מילון מושגים", dl(gl)));
+    if (dykOf(tl)) boxes.push(side("💡", "הידעת?", `<p>${esc(dsp(dykOf(tl)))}</p>`));
   }
   // ב-RTL התא הראשון מימין: מספר-פסקה בשוליים · הטקסט · עמודת-הפיגומים משמאל
   let row = _sacred ? "" : `<td class="pnum" width="9%">פסקה ${esc(pn)}</td>`;
@@ -847,6 +898,18 @@ function wQuestion(q, idx){
     if (wordBank.length) h += wBox("bank", `<p class="bt">בנק מילים:</p>${wChips(wordBank)}`, "80%") + wSp(1);
     h += wAids(a);
   }
+  else if (q.atom === 13){
+    h += qt(esc(dsp(q.stem) || gw("מה דעתך? סמן, והשלם את הסיבה.","מה דעתך? סמני, והשלימי את הסיבה.")));
+    h += `<table class="tf"><tr>` + asArr(q.options).map(o =>
+      `<td>☐&nbsp;&nbsp; ${esc(dsp(o))}</td><td width="30">&nbsp;</td>`).join("") +
+      (q.claim ? `<td style="font-weight:normal">— ${esc(dsp(q.claim))},</td>` : "") + `</tr></table>`;
+    h += `<p class="qt">כי</p><table class="lines" width="100%">` + Array(2).fill(`<tr><td>&nbsp;</td></tr>`).join("") + `</table>` + wSp(1);
+    const ib = asArr(a.idea_bank);
+    if (ib.length) h += wBox("bank", `<p class="bt">מילים שיעזרו לך:</p>${wChips(ib)}`, "80%") + wSp(1);
+    h += wAids(Object.assign({}, a, { idea_bank: [] }));
+    if (a.still_hard) h += wSp(1) + wBox("stillhard",
+      `<p><b>אם עדיין קשה בשאלה ${n} — עזרה נוספת</b></p><p>${esc(dsp(a.still_hard))}</p>`);
+  }
   else {
     h += qt(esc(dsp(q.stem))) + wAids(a, { openerAsStem: q.atom === 11 });
     const nLines = q.atom === 12 ? 5 : 3;
@@ -874,6 +937,9 @@ function buildWordDoc(data){
     `<p class="lbl">שם התלמיד/ה:</p><p class="name">${esc(m.student || "")}</p>` +
     `<p class="lbl">${esc(m.grade ? ("כיתה " + m.grade) : "")} · תאריך: ____________</p>` +
     `</td></tr></table></td></tr></table>` + wSp(2);
+  // הערה למורה — רק בקובץ שהורד במצב-מורה (כמו מפתח-התשובות)
+  if (m.teacher_note && document.body.classList.contains("teacher"))
+    b += wBox("ans", `📝 הערה למורה: ${esc(m.teacher_note)}`) + wSp(2);
   if (m.intro) b += `<table class="intro" width="100%"><tr><td>${esc(m.intro)}</td></tr></table>` + wSp(2);
   if ((data.text_layer || []).length){
     b += `<p class="part">חלק א — קוראים את הטקסט</p>` + wSp(2);
@@ -887,7 +953,7 @@ function buildWordDoc(data){
   return `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">` +
     `<head><meta charset="utf-8"><meta name="ProgId" content="Word.Document"><title>${title}</title>` +
     `<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->` +
-    `<style>${W_CSS}</style></head><body dir="rtl" lang="he"><div class="WordSection1">${b}</div></body></html>`;
+    `<style>${wCss(fontScale(m.design))}</style></head><body dir="rtl" lang="he"><div class="WordSection1">${b}</div></body></html>`;
 }
 
 // שם-קובץ: "דף עבודה - דני - יוסף ואחיו.doc" (בלי תווים שאסורים בשם-קובץ ב-Windows)
@@ -914,7 +980,7 @@ function showEmptyState(){
   const err = document.getElementById("err"); if (err) err.textContent = "";
   _lastData = null;
   const sheet = document.getElementById("sheet");
-  sheet.style.fontSize = ""; sheet.classList.remove("airy");
+  sheet.style.fontSize = ""; sheet.style.removeProperty("--fs"); sheet.classList.remove("airy");
   sheet.innerHTML = `<div class="empty-state"><div class="es-icon">👆</div>` +
     `<b>כאן יופיע הדף המעוצב</b>` +
     `הדביקי את מה שהמחברת יצרה בתיבה השחורה שלמעלה, ולחצי "רענן דף" — והדף יופיע כאן.` +
